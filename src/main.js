@@ -83,7 +83,7 @@ function renderScene() {
 
 function triggerProceduralSFX(prevT, curT) {
   if (curT < prevT) return;
-  if (currentAnim === 'shot' && prevT < 0.46 && curT >= 0.46) {
+  if (currentAnim === 'shot' && prevT < 0.49 && curT >= 0.49) {
     sfx.playKick();
   } else if (currentAnim === 'gk_dive' && prevT < 0.74 && curT >= 0.74) {
     sfx.playSave();
