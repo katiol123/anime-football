@@ -42,7 +42,7 @@ body {
 }
 
 .brand-badge {
-  background: linear-gradient(135deg, var(--orange), #ef4444);
+  background: linear-gradient(135deg, #0284c7, #2563eb);
   color: #fff;
   font-weight: 900;
   font-style: italic;
@@ -66,7 +66,16 @@ body {
 .controls-group {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
+}
+
+.group-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 button {
@@ -131,21 +140,15 @@ button.active {
   color: var(--muted);
 }
 
-.stage-grid {
+.stage-single {
   flex: 1;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
+  display: flex;
   padding: 14px 20px;
-  min-height: 440px;
-}
-
-.stage-grid[data-mode='3d'],
-.stage-grid[data-mode='2d'] {
-  grid-template-columns: 1fr;
+  min-height: 480px;
 }
 
 .style-card {
+  flex: 1;
   background: var(--panel);
   border: 2px solid var(--panel-border);
   border-radius: 12px;
@@ -155,52 +158,10 @@ button.active {
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
 }
 
-.style-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 9px 14px;
-  background: #0b1224;
-  border-bottom: 1px solid var(--panel-border);
-}
-
-.style-title {
-  font-size: 14px;
-  font-weight: 800;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.tag {
-  font-size: 11px;
-  font-weight: 800;
-  padding: 2px 8px;
-  border-radius: 999px;
-  text-transform: uppercase;
-}
-
-.tag-3d {
-  background: rgba(56, 189, 248, 0.18);
-  color: var(--cyan);
-  border: 1px solid rgba(56, 189, 248, 0.4);
-}
-
-.tag-2d {
-  background: rgba(249, 115, 22, 0.18);
-  color: var(--orange);
-  border: 1px solid rgba(249, 115, 22, 0.4);
-}
-
-.style-sub {
-  font-size: 12px;
-  color: var(--muted);
-}
-
 .viewport {
   position: relative;
   flex: 1;
-  min-height: 360px;
+  min-height: 440px;
   background: #050811;
 }
 
@@ -256,9 +217,6 @@ button.active {
 }
 
 @media (max-width: 900px) {
-  .stage-grid {
-    grid-template-columns: 1fr;
-  }
   .anim-meta {
     text-align: left;
   }

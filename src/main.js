@@ -1,34 +1,33 @@
 import { Style3DRenderer } from './style3d.js';
-import { Style2DRenderer } from './style2d.js';
 import { ProceduralSFX } from './sfx.js';
 
 const DURATIONS = {
-  dribble: 3.4,
+  dribble: 3.0,
+  clash: 3.4,
   shot: 3.2,
   gk_dive: 3.6,
 };
 
 const ANIM_INFO = {
   dribble: {
-    title: 'Бег с мячом от первого лица',
-    desc: 'Спринт с финтом мимо защитника, покачивание камеры, работа бутс и спидлайны.',
+    title: 'Бег с мячом (вид спереди, универсальный)',
+    desc: 'Камера спереди как в Captain Tsubasa Vol. II — бегущий газон без разметки, ворот и других игроков.',
+  },
+  clash: {
+    title: 'Столкновение 1 на 1 (вид спереди + соперник со спины)',
+    desc: 'Бегущий игрок с мячом лицом к камере встречает защитника #4 на переднем плане со спины.',
   },
   shot: {
-    title: 'Суперудар (Drive / Tiger Shot)',
-    desc: 'Накопление ауры, аниме-врезка глаз, impact-фрейм удара и огненная траектория в девятку.',
+    title: 'Суперудар (универсальный, вид спереди 3/4)',
+    desc: 'Накопление ауры, аниме-врезка глаз, impact-фрейм и вылет огненного мяча мимо камеры.',
   },
   gk_dive: {
-    title: 'Прыжок вратаря в слоу-мо',
-    desc: 'Вид на ворота, замедление времени, бросок вратаря в полный рост и касание кончиками перчаток.',
+    title: 'Прыжок вратаря в слоу-мо (универсальный)',
+    desc: 'Только рамка ворот, вратарь #1 и летящий в девятку мяч — можно показывать после любого удара.',
   },
 };
 
-const stageGrid = document.getElementById('stage-grid');
-const slot3d = document.getElementById('slot-3d');
-const slot2d = document.getElementById('slot-2d');
 const viewport3d = document.getElementById('viewport-3d');
-const viewport2d = document.getElementById('viewport-2d');
-
 const animTitle = document.getElementById('anim-title');
 const animDesc = document.getElementById('anim-desc');
 const timeline = document.getElementById('timeline');
@@ -40,11 +39,9 @@ const btnReplay = document.getElementById('btn-replay');
 const btnSfx = document.getElementById('btn-sfx');
 
 const renderer3d = new Style3DRenderer(viewport3d);
-const renderer2d = new Style2DRenderer(viewport2d);
 const sfx = new ProceduralSFX();
 
 let currentAnim = 'dribble';
-let viewMode = 'split';
 let playing = true;
 let slowMo = false;
 let progress = 0;
@@ -60,21 +57,6 @@ function updateAnimInfo() {
   });
 }
 
-function setViewMode(mode) {
-  viewMode = mode;
-  stageGrid.dataset.mode = mode;
-  slot3d.hidden = mode === '2d';
-  slot2d.hidden = mode === '3d';
-  document.querySelectorAll('[data-view]').forEach((btn) => {
-    btn.classList.toggle('active', btn.dataset.view === mode);
-  });
-  requestAnimationFrame(() => {
-    renderer3d.resize();
-    renderer2d.resize();
-    renderBoth();
-  });
-}
-
 function setAnim(anim) {
   currentAnim = anim;
   progress = 0;
@@ -82,25 +64,34 @@ function setAnim(anim) {
   playing = true;
   btnPlay.textContent = '⏸ Пауза';
   updateAnimInfo();
-  renderBoth();
+  renderScene();
 }
 
-function renderBoth() {
-  if (viewMode !== '2d') renderer3d.render(currentAnim, progress);
-  if (viewMode !== '3d') renderer2d.render(currentAnim, progress);
+function setHero(key) {
+  renderer3d.setHeroPreset(key);
+  document.querySelectorAll('[data-hero]').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.hero === key);
+  });
+  renderScene();
+}
+
+function renderScene() {
+  renderer3d.render(currentAnim, progress);
   timeline.value = String(Math.round(progress * 1000));
   timeReadout.textContent = `${Math.round(progress * 100)}%`;
 }
 
 function triggerProceduralSFX(prevT, curT) {
   if (curT < prevT) return;
-  if (currentAnim === 'shot' && prevT < 0.45 && curT >= 0.45) {
+  if (currentAnim === 'shot' && prevT < 0.46 && curT >= 0.46) {
     sfx.playKick();
   } else if (currentAnim === 'gk_dive' && prevT < 0.74 && curT >= 0.74) {
     sfx.playSave();
+  } else if (currentAnim === 'clash' && prevT < 0.45 && curT >= 0.45) {
+    sfx.playSave();
   } else if (currentAnim === 'dribble') {
-    const prevStep = Math.floor(prevT * 5);
-    const curStep = Math.floor(curT * 5);
+    const prevStep = Math.floor(prevT * 4);
+    const curStep = Math.floor(curT * 4);
     if (curStep > prevStep) sfx.playTap();
   }
 }
@@ -115,7 +106,7 @@ function tick(now) {
     progress += (dt * speed) / DURATIONS[currentAnim];
     if (progress >= 1) progress -= 1;
     triggerProceduralSFX(prevProgress, progress);
-    renderBoth();
+    renderScene();
   }
 
   requestAnimationFrame(tick);
@@ -125,8 +116,8 @@ document.querySelectorAll('[data-anim]').forEach((btn) => {
   btn.addEventListener('click', () => setAnim(btn.dataset.anim));
 });
 
-document.querySelectorAll('[data-view]').forEach((btn) => {
-  btn.addEventListener('click', () => setViewMode(btn.dataset.view));
+document.querySelectorAll('[data-hero]').forEach((btn) => {
+  btn.addEventListener('click', () => setHero(btn.dataset.hero));
 });
 
 btnPlay.addEventListener('click', () => {
@@ -145,7 +136,7 @@ btnReplay.addEventListener('click', () => {
   prevProgress = 0;
   playing = true;
   btnPlay.textContent = '⏸ Пауза';
-  renderBoth();
+  renderScene();
 });
 
 btnSfx.addEventListener('click', () => {
@@ -158,19 +149,19 @@ timeline.addEventListener('input', () => {
   playing = false;
   btnPlay.textContent = '▶ Играть';
   progress = Number(timeline.value) / 1000;
-  renderBoth();
+  renderScene();
 });
 
 window.addEventListener('resize', () => {
   renderer3d.resize();
-  renderer2d.resize();
-  renderBoth();
+  renderScene();
 });
 
 window.addEventListener('keydown', (e) => {
   if (e.code === 'Digit1') setAnim('dribble');
-  else if (e.code === 'Digit2') setAnim('shot');
-  else if (e.code === 'Digit3') setAnim('gk_dive');
+  else if (e.code === 'Digit2') setAnim('clash');
+  else if (e.code === 'Digit3') setAnim('shot');
+  else if (e.code === 'Digit4') setAnim('gk_dive');
   else if (e.code === 'Space') {
     e.preventDefault();
     btnPlay.click();
@@ -182,5 +173,5 @@ window.addEventListener('keydown', (e) => {
 });
 
 updateAnimInfo();
-setViewMode('split');
+renderScene();
 requestAnimationFrame(tick);
