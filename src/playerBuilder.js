@@ -439,14 +439,22 @@ export function createAnimePlayer(preset, gradientMap) {
   // Articulated Arms
   const makeArm = (side) => {
     const shoulder = new THREE.Group();
-    shoulder.position.set(side * (dims.chestW * 0.5 + dims.limbR * 0.8), dims.chestH - 0.1, 0);
+    shoulder.position.set(side * (dims.chestW * 0.5 + dims.limbR * 1.25), dims.chestH - 0.11, 0);
+
+    // Rounded shoulder cap so joint looks clean at all angles
+    const capJoint = new THREE.Mesh(
+      new THREE.SphereGeometry(dims.limbR * 1.05, 10, 8),
+      jerseyPlainMat
+    );
+    addOutline(capJoint, 1.1);
+    shoulder.add(capJoint);
 
     // Sleeve
     const upper = new THREE.Mesh(
       new THREE.CylinderGeometry(dims.limbR * 0.95, dims.limbR * 0.85, 0.32, 8),
-      preset.isKeeper ? jerseyPlainMat : jerseyPlainMat
+      jerseyPlainMat
     );
-    upper.position.y = -0.14;
+    upper.position.y = -0.16;
     addOutline(upper, 1.1);
     shoulder.add(upper);
 

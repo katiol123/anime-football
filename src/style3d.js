@@ -438,14 +438,14 @@ export class Style3DRenderer {
     this.hero.torso.rotation.y = Math.sin(cycle) * 0.16;
     this.hero.head.rotation.x = -0.18; // Eyes locked forward!
 
-    // Pumping arms
-    this.hero.leftArm.shoulder.rotation.x = Math.sin(cycle) * 0.95;
-    this.hero.leftArm.shoulder.rotation.z = 0.18;
-    this.hero.leftArm.elbow.rotation.x = -1.15;
+    // Pumping arms (leftArm at -X swings outward with negative Z; rightArm at +X with positive Z)
+    this.hero.leftArm.shoulder.rotation.x = Math.sin(cycle) * 0.9;
+    this.hero.leftArm.shoulder.rotation.z = -0.26;
+    this.hero.leftArm.elbow.rotation.x = -1.1;
 
-    this.hero.rightArm.shoulder.rotation.x = -Math.sin(cycle) * 0.95;
-    this.hero.rightArm.shoulder.rotation.z = -0.18;
-    this.hero.rightArm.elbow.rotation.x = -1.15;
+    this.hero.rightArm.shoulder.rotation.x = -Math.sin(cycle) * 0.9;
+    this.hero.rightArm.shoulder.rotation.z = 0.26;
+    this.hero.rightArm.elbow.rotation.x = -1.1;
 
     // Running legs
     const lSwing = Math.sin(cycle);
@@ -502,11 +502,11 @@ export class Style3DRenderer {
     this.hero.torso.rotation.x = lerp(0.22, 0.32, stance);
     this.hero.head.rotation.x = -0.22;
 
-    // Hero duel arms (shielding balance) & legs
-    this.hero.leftArm.shoulder.rotation.set(lerp(Math.sin(runPhase) * 0.8, -0.35, stance), 0, lerp(0.2, 0.65, stance));
-    this.hero.leftArm.elbow.rotation.x = -0.95;
-    this.hero.rightArm.shoulder.rotation.set(lerp(-Math.sin(runPhase) * 0.8, 0.25, stance), 0, lerp(-0.2, -0.6, stance));
-    this.hero.rightArm.elbow.rotation.x = -0.85;
+    // Hero duel arms (shielding balance outward) & legs
+    this.hero.leftArm.shoulder.rotation.set(lerp(Math.sin(runPhase) * 0.8, -0.35, stance), 0, lerp(-0.26, -0.72, stance));
+    this.hero.leftArm.elbow.rotation.x = -0.85;
+    this.hero.rightArm.shoulder.rotation.set(lerp(-Math.sin(runPhase) * 0.8, 0.25, stance), 0, lerp(0.26, 0.68, stance));
+    this.hero.rightArm.elbow.rotation.x = -0.8;
 
     this.hero.leftLeg.hip.rotation.x = lerp(Math.sin(runPhase) * 0.75, -0.45, stance);
     this.hero.leftLeg.knee.rotation.x = lerp(0.3, 0.65, stance);
@@ -528,11 +528,11 @@ export class Style3DRenderer {
     this.rival.torso.rotation.x = 0.34;
     this.rival.head.rotation.x = -0.25;
 
-    // Wide defensive blocking arms & planted legs
-    this.rival.leftArm.shoulder.rotation.set(-0.2, 0, 0.78);
-    this.rival.leftArm.elbow.rotation.x = -0.7;
-    this.rival.rightArm.shoulder.rotation.set(-0.2, 0, -0.78);
-    this.rival.rightArm.elbow.rotation.x = -0.7;
+    // Wide defensive blocking arms (outward away from torso) & planted legs
+    this.rival.leftArm.shoulder.rotation.set(-0.2, 0, -0.82);
+    this.rival.leftArm.elbow.rotation.x = -0.65;
+    this.rival.rightArm.shoulder.rotation.set(-0.2, 0, 0.82);
+    this.rival.rightArm.elbow.rotation.x = -0.65;
     this.rival.leftLeg.hip.rotation.set(-0.35, 0, 0.22);
     this.rival.leftLeg.knee.rotation.x = 0.6;
     this.rival.rightLeg.hip.rotation.set(0.35, 0, -0.22);
@@ -589,10 +589,10 @@ export class Style3DRenderer {
       this.hero.torso.rotation.y = lerp(0, -0.45, windup) + kickSwing * 0.8;
       this.hero.head.rotation.x = 0.12;
 
-      // Arms spread for balance
-      this.hero.leftArm.shoulder.rotation.set(-0.4, 0, 0.85);
+      // Arms spread outward for balance
+      this.hero.leftArm.shoulder.rotation.set(-0.4, 0, -0.85);
       this.hero.leftArm.elbow.rotation.x = -0.5;
-      this.hero.rightArm.shoulder.rotation.set(0.3, 0, -0.75);
+      this.hero.rightArm.shoulder.rotation.set(0.3, 0, 0.78);
       this.hero.rightArm.elbow.rotation.x = -0.6;
 
       // Left plant leg + Right kicking leg cocked way back then snapping forward!
@@ -616,8 +616,8 @@ export class Style3DRenderer {
       // IMPACT FREEZE FRAME!
       const p = (t - 0.46) / 0.08;
       this.hero.torso.rotation.set(0.2, 0.35, 0);
-      this.hero.leftArm.shoulder.rotation.set(-0.3, 0, 0.9);
-      this.hero.rightArm.shoulder.rotation.set(-0.6, 0, -0.5);
+      this.hero.leftArm.shoulder.rotation.set(-0.3, 0, -0.9);
+      this.hero.rightArm.shoulder.rotation.set(-0.6, 0, 0.55);
       this.hero.rightLeg.hip.rotation.x = -0.85;
       this.hero.rightLeg.knee.rotation.x = 0.12;
 
@@ -646,8 +646,8 @@ export class Style3DRenderer {
 
       // Dramatic follow-through pose
       this.hero.torso.rotation.set(0.28, 0.55, -0.14);
-      this.hero.leftArm.shoulder.rotation.set(0.4, 0, 0.95);
-      this.hero.rightArm.shoulder.rotation.set(-0.9, 0, -0.4);
+      this.hero.leftArm.shoulder.rotation.set(0.4, 0, -0.95);
+      this.hero.rightArm.shoulder.rotation.set(-0.9, 0, 0.45);
       this.hero.rightLeg.hip.rotation.x = -1.25;
       this.hero.rightLeg.knee.rotation.x = 0.1;
 
@@ -749,9 +749,9 @@ export class Style3DRenderer {
     this.keeper.hips.position.y = this.keeper.baseHipY;
     this.keeper.hips.rotation.z = lerp(0, -1.42, easeOutCubic(dive)) - land * 0.15;
 
-    // Arms stretch straight overhead toward the top-right corner!
-    this.keeper.leftArm.shoulder.rotation.set(-0.15, 0, lerp(0.5, 2.95, easeOutCubic(dive)));
-    this.keeper.rightArm.shoulder.rotation.set(-0.15, 0, lerp(-0.5, -3.05, easeOutCubic(dive)));
+    // Arms stretch straight overhead (outward then up) toward the top-right corner!
+    this.keeper.leftArm.shoulder.rotation.set(-0.15, 0, lerp(-0.5, -2.95, easeOutCubic(dive)));
+    this.keeper.rightArm.shoulder.rotation.set(-0.15, 0, lerp(0.5, 3.05, easeOutCubic(dive)));
     this.keeper.leftLeg.hip.rotation.x = 0.22 * dive;
     this.keeper.rightLeg.hip.rotation.x = -0.35 * dive;
     this.keeper.rightLeg.knee.rotation.x = 0.5 * dive;
