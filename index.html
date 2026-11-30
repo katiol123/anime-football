@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anime Football — Сравнение стилей рисовки кодом</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">100% CODE ART</div>
+      <h1>ANIME <span>FOOTBALL</span> — Лаборатория стилей</h1>
+    </div>
+    <div class="controls-group" aria-label="Режим просмотра">
+      <button data-view="split" class="active">◫ Сравнение рядом</button>
+      <button data-view="3d">🧊 Только 3D (Three.js)</button>
+      <button data-view="2d">🎨 Только 2.5D (Canvas)</button>
+    </div>
+  </header>
+
+  <section class="anim-bar">
+    <div class="anim-buttons" aria-label="Выбор анимации">
+      <button data-anim="dribble" class="active">1. Бег с мячом</button>
+      <button data-anim="shot">2. Суперудар</button>
+      <button data-anim="gk_dive">3. Прыжок вратаря</button>
+    </div>
+    <div class="anim-meta">
+      <h2 id="anim-title">Бег с мячом от первого лица</h2>
+      <p id="anim-desc">Спринт с финтом мимо защитника, покачивание камеры, работа бутс и спидлайны.</p>
+    </div>
+  </section>
+
+  <main id="stage-grid" class="stage-grid" data-mode="split">
+    <article id="slot-3d" class="style-card">
+      <div class="style-header">
+        <div class="style-title">
+          <span class="tag tag-3d">Вариант A</span>
+          3D Cel-Shading (Three.js + 2D FX)
+        </div>
+        <div class="style-sub">Объёмная камера, toon-шейдер, контуры</div>
+      </div>
+      <div id="viewport-3d" class="viewport"></div>
+    </article>
+
+    <article id="slot-2d" class="style-card">
+      <div class="style-header">
+        <div class="style-title">
+          <span class="tag tag-2d">Вариант B</span>
+          2.5D Векторное Аниме (HTML5 Canvas)
+        </div>
+        <div class="style-sub">Манга-контуры, impact-фреймы, шлейфы</div>
+      </div>
+      <div id="viewport-2d" class="viewport"></div>
+    </article>
+  </main>
+
+  <footer class="playback-bar">
+    <div class="controls-group">
+      <button id="btn-play">⏸ Пауза</button>
+      <button id="btn-slow">⚡ Слоу-мо: 1.0x</button>
+      <button id="btn-replay">↻ Повтор</button>
+      <button id="btn-sfx">🔇 Звук: ВЫКЛ</button>
+    </div>
+    <div class="timeline-wrap">
+      <input id="timeline" type="range" min="0" max="1000" value="0" aria-label="Таймлайн анимации" />
+      <span id="time-readout">0%</span>
+    </div>
+    <div class="hotkeys">Клавиши: 1 / 2 / 3 — сцены · Space — пауза · S — слоу-мо · R — повтор</div>
+  </footer>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
